@@ -44,19 +44,19 @@ Duplicate targets are consolidated into one entry. Shared links appear under eac
 
 ## 4. Content model
 
-The menu holds 51 items across three data sets, defined as JavaScript arrays in `index.html`:
+The menu holds 56 items across three data sets, defined as JavaScript arrays in `index.html`:
 
 | Data set | Count | Fields |
 | --- | --- | --- |
 | `start` — source update and its non-video links | 4 | tag, title, description, URL, label |
 | `videos` — recommended videos | 6 | tag, title, description, URL |
-| `resources` — linked items | 41 | tag, title, description, URL, “found in” label |
+| `resources` — linked items | 46 | tag, title, description, URL, “found in” label |
 
 Further structures:
 
 - `relatedByVideo` — maps a YouTube video ID to grouped URL lists (for example *Research & further reading*, *Related videos*, *Clinical trials*). Each URL is resolved to a title and description by `relatedItem()`, which matches YouTube links by video ID (so `youtu.be` and `youtube.com/watch` forms are equivalent) and other links by normalised host and path.
 - `researchBriefIds` — maps a resource title to a brief ID, which drives the “Purpose & findings” links.
-- Research briefs — 21 HTML sections inside `<template id="researchBriefs">`, copied into `#briefs` at load. Section IDs follow `brief-<id>`.
+- Research briefs — 28 HTML sections inside `<template id="researchBriefs">`, copied into `#briefs` at load. Section IDs follow `brief-<id>`.
 
 ### Recommended videos
 
@@ -67,13 +67,15 @@ Further structures:
 | Fasting 3 | Which Long Covid Symptoms Did Extended Fasting Help? | 8 |
 | Fasting 4 | The Complex Interaction Between MCAS & Dysautonomia | 7 |
 | EMDR | My EMDR Experience \| Make Visible Podcast #25 | 11 (Gez's extract plus 10 editor-added evidence links) |
-| rTMS | Could This NHS Treatment Work For Long Covid? | 5 |
+| rTMS | Could This NHS Treatment Work For Long Covid? | 10 (5 from Gez's description plus 5 editor-added evidence links) |
 
-### Research briefs (21)
+### Research briefs (28)
 
 DecodeME genetic risk factors · ME/CFS pathomechanisms (JCI) · circulating viral antigens (Swank et al.) · long-term fasting case series (Grundler et al.) · autophagy and spike-protein pathology · skeletal-muscle disturbance in Post-COVID/ME/CFS · neurological symptoms of ME/CFS · unifying hypothesis of ME/CFS · Mayo Clinic rTMS case series · non-invasive brain stimulation systematic review · rTMS in Long Covid systematic review.
 
 Editor-added EMDR evidence (10): remote versus in-person EMDR in long-COVID trauma (Russo 2024; a randomised comparison with no untreated group) · Cochrane review of psychological therapies for chronic PTSD (2013) · four newer PTSD meta-analyses (Wright 2024 individual participant data; Simpson 2025 clinical and cost-effectiveness; Villegas-Ortega 2025 versus waiting list; Yang 2026, 65 studies) · CovEMERALD randomised pilot of EMDR after COVID-19 intensive care · randomised trial of EMDR for fibromyalgia · systematic review of EMDR for chronic pain · BMJ living systematic review of Long Covid interventions (context; its abstract does not name EMDR).
+
+Editor-added rTMS evidence (5 links, plus briefs for the two registered trials already in Gez's description): sham-controlled case series (Sakib 2024) · retrospective iTBS cohort in Long Covid depression (Noda 2026) · two sham-controlled tDCS randomised trials, one null and one positive (Klírová 2024; Oliver-Mas 2023), labelled as tDCS, not rTMS · NICE guidance on rTMS for depression.
 
 Each brief contains: **Purpose**, **What the study reports / proposes**, **Interpretation & caveats**, and source links. Study design (for example case series, narrative review, hypothesis) is stated in the metadata line.
 
@@ -87,7 +89,7 @@ Each brief contains: **Purpose**, **What the study reports / proposes**, **Inter
 | F4 | The panel groups links by type. Each link shows its title, a one-line description, and — where a brief exists — a **Purpose & findings** link. |
 | F5 | A collapsed **Complete resource index** lists every item as a card as a secondary cross-reference. |
 | F6 | **Purpose & findings** links scroll to the matching brief on the same page. |
-| F7 | A search box filters items by title, description, tag and (for videos) related-link text. The count line reports “N of 51 menu items shown”. |
+| F7 | A search box filters items by title, description, tag and (for videos) related-link text. The count line reports “N of 56 menu items shown”. |
 | F8 | When a search term is entered, the resource index opens, and any video panel containing a match opens; clearing the term collapses them. |
 | F9 | External links open in a new tab with `rel="noopener"`. |
 | F10 | `research-briefs.html` presents the same briefs as a standalone page. |
@@ -108,8 +110,9 @@ Each brief contains: **Purpose**, **What the study reports / proposes**, **Inter
 3. Where a source description is truncated, the entry says so. One paper (*A unifying hypothesis of ME/CFS pathophysiology*) links to a title search because the video description truncates its URL.
 4. Fasting content must carry the caution that the source videos advise medical consultation and supervision.
 5. The site gives no treatment recommendations.
-6. Editor-added links (not in the source video descriptions) sit in a separately labelled group ("Added evidence — not in Gez's description"), and the video card carries a note saying so. Currently this applies to the EMDR video only.
+6. Editor-added links (not in the source video descriptions) sit in a separately labelled group ("Added evidence — not in Gez's description"), and the video card carries a note saying so. Currently this applies to the EMDR and rTMS videos.
 7. A searched evidence gap is stated rather than filled: as of 21 December 2026, searches with two tools (Tavily and Consensus) found no randomised trial testing whether EMDR improves Long Covid or ME/CFS symptoms against no treatment or usual care; the closest, Russo 2024, randomised people to remote or in-person EMDR and had no untreated group. The added items are RCTs and reviews in related populations (PTSD, COVID-19 ICU survivors, fibromyalgia, chronic pain) and each brief says so.
+8. rTMS evidence gap: as of 21 December 2026, searches (Tavily, Consensus) and reads of both registry records found no published sham-controlled randomised trial of rTMS in Long Covid. The UCLA pilot (NCT06586398) is listed as completed with 10 participants and safety as its primary outcome, with no results seen; the Amsterdam UMC trial (NCT07278206, 66 planned, fatigue primary outcome) is recruiting. Registry records are described as plans, not results.
 
 ## 8. Repository layout
 
