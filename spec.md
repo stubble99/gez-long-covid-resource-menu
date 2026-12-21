@@ -44,19 +44,19 @@ Duplicate targets are consolidated into one entry. Shared links appear under eac
 
 ## 4. Content model
 
-The menu holds 45 items across three data sets, defined as JavaScript arrays in `index.html`:
+The menu holds 48 items across three data sets, defined as JavaScript arrays in `index.html`:
 
 | Data set | Count | Fields |
 | --- | --- | --- |
 | `start` — source update and its non-video links | 4 | tag, title, description, URL, label |
 | `videos` — recommended videos | 6 | tag, title, description, URL |
-| `resources` — linked items | 35 | tag, title, description, URL, “found in” label |
+| `resources` — linked items | 38 | tag, title, description, URL, “found in” label |
 
 Further structures:
 
 - `relatedByVideo` — maps a YouTube video ID to grouped URL lists (for example *Research & further reading*, *Related videos*, *Clinical trials*). Each URL is resolved to a title and description by `relatedItem()`, which matches YouTube links by video ID (so `youtu.be` and `youtube.com/watch` forms are equivalent) and other links by normalised host and path.
 - `researchBriefIds` — maps a resource title to a brief ID, which drives the “Purpose & findings” links.
-- Research briefs — 15 HTML sections inside `<template id="researchBriefs">`, copied into `#briefs` at load. Section IDs follow `brief-<id>`.
+- Research briefs — 18 HTML sections inside `<template id="researchBriefs">`, copied into `#briefs` at load. Section IDs follow `brief-<id>`.
 
 ### Recommended videos
 
@@ -66,14 +66,14 @@ Further structures:
 | Fasting 2 | Extended Fasting: What Does it Actually Involve? | 7 |
 | Fasting 3 | Which Long Covid Symptoms Did Extended Fasting Help? | 8 |
 | Fasting 4 | The Complex Interaction Between MCAS & Dysautonomia | 7 |
-| EMDR | My EMDR Experience \| Make Visible Podcast #25 | 5 (Gez's extract plus 4 editor-added evidence links) |
+| EMDR | My EMDR Experience \| Make Visible Podcast #25 | 8 (Gez's extract plus 7 editor-added evidence links) |
 | rTMS | Could This NHS Treatment Work For Long Covid? | 5 |
 
-### Research briefs (15)
+### Research briefs (18)
 
 DecodeME genetic risk factors · ME/CFS pathomechanisms (JCI) · circulating viral antigens (Swank et al.) · long-term fasting case series (Grundler et al.) · autophagy and spike-protein pathology · skeletal-muscle disturbance in Post-COVID/ME/CFS · neurological symptoms of ME/CFS · unifying hypothesis of ME/CFS · Mayo Clinic rTMS case series · non-invasive brain stimulation systematic review · rTMS in Long Covid systematic review.
 
-Editor-added EMDR evidence (4): Cochrane review of psychological therapies for chronic PTSD · CovEMERALD randomised pilot of EMDR after COVID-19 intensive care · randomised trial of EMDR for fibromyalgia · systematic review of EMDR for chronic pain.
+Editor-added EMDR evidence (7): Cochrane review of psychological therapies for chronic PTSD (2013) · three newer PTSD meta-analyses (Wright 2024 individual participant data; Simpson 2025 clinical and cost-effectiveness; Villegas-Ortega 2025 versus waiting list) · CovEMERALD randomised pilot of EMDR after COVID-19 intensive care · randomised trial of EMDR for fibromyalgia · systematic review of EMDR for chronic pain.
 
 Each brief contains: **Purpose**, **What the study reports / proposes**, **Interpretation & caveats**, and source links. Study design (for example case series, narrative review, hypothesis) is stated in the metadata line.
 
@@ -87,7 +87,7 @@ Each brief contains: **Purpose**, **What the study reports / proposes**, **Inter
 | F4 | The panel groups links by type. Each link shows its title, a one-line description, and — where a brief exists — a **Purpose & findings** link. |
 | F5 | A collapsed **Complete resource index** lists every item as a card as a secondary cross-reference. |
 | F6 | **Purpose & findings** links scroll to the matching brief on the same page. |
-| F7 | A search box filters items by title, description, tag and (for videos) related-link text. The count line reports “N of 45 menu items shown”. |
+| F7 | A search box filters items by title, description, tag and (for videos) related-link text. The count line reports “N of 48 menu items shown”. |
 | F8 | When a search term is entered, the resource index opens, and any video panel containing a match opens; clearing the term collapses them. |
 | F9 | External links open in a new tab with `rel="noopener"`. |
 | F10 | `research-briefs.html` presents the same briefs as a standalone page. |
